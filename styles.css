@@ -1,0 +1,898 @@
+/* ============================================================
+   styles.css — Shared stylesheet for Mallory Pitts Portfolio
+   ============================================================ */
+
+/* -------------------------
+   IMPORTS & CSS VARIABLES
+   ------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+
+:root {
+  --navy:       #1B2A4A;
+  --accent:     #3B82F6;
+  --accent-dark:#2563EB;
+  --light-bg:   #F0F4F8;
+  --white:      #FFFFFF;
+  --text:       #1E293B;
+  --muted:      #64748B;
+  --card-hover-shadow: 0 12px 32px rgba(59, 130, 246, 0.15);
+}
+
+/* -------------------------
+   GLOBAL RESET & BASE
+   ------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--white);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', sans-serif;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -------------------------
+   LAYOUT UTILITIES
+   ------------------------- */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section--light {
+  background-color: var(--light-bg);
+}
+
+/* Interior page heading with accent underline bar */
+.page-heading {
+  text-align: center;
+  padding: 60px 0 40px;
+}
+
+.page-heading h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.page-heading .underline-bar {
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* Sub-section headings (Skills, Leadership, etc.) */
+.sub-heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.sub-heading-bar {
+  display: inline-block;
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+
+/* ============================================================
+   NAV STYLES
+   ============================================================ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--navy);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.nav__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo / brand name */
+.nav__logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.nav__logo:hover {
+  color: var(--white);
+  opacity: 0.9;
+}
+
+/* Desktop nav links */
+.nav__links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav__links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+
+/* Animated underline bar slides in from left on hover */
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.nav__links a:hover {
+  color: var(--white);
+}
+
+.nav__links a:hover::after {
+  width: 100%;
+}
+
+/* Active link (current page) */
+.nav__links a.active {
+  color: var(--accent);
+}
+
+.nav__links a.active::after {
+  width: 100%;
+}
+
+/* Hamburger button (hidden on desktop) */
+.nav__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.nav__hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--white);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Hamburger → X animation when open */
+.nav__hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.nav__hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav__hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile dropdown menu */
+.nav__mobile-menu {
+  display: none; /* shown via JS */
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s ease;
+  background-color: var(--navy);
+}
+
+.nav__mobile-menu.open {
+  max-height: 300px;
+}
+
+.nav__mobile-menu ul {
+  list-style: none;
+  padding: 8px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nav__mobile-menu ul li a {
+  display: block;
+  padding: 12px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  transition: color 0.2s;
+}
+
+.nav__mobile-menu ul li:last-child a {
+  border-bottom: none;
+}
+
+.nav__mobile-menu ul li a:hover,
+.nav__mobile-menu ul li a.active {
+  color: var(--accent);
+}
+
+/* ============================================================
+   FOOTER STYLES
+   ============================================================ */
+.footer {
+  background-color: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.footer__heading {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.footer__email {
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--accent);
+  margin-bottom: 28px;
+  transition: opacity 0.2s;
+}
+
+.footer__email:hover {
+  opacity: 0.8;
+}
+
+/* Social icon circles */
+.footer__socials {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  transition: background-color 0.2s, transform 0.2s;
+  text-decoration: none;
+}
+
+.footer__social-link:hover {
+  background-color: var(--accent);
+  transform: translateY(-2px);
+  color: var(--white);
+}
+
+.footer__social-link svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.footer__copy {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   HERO STYLES (index.html)
+   ============================================================ */
+.hero {
+  min-height: 100vh;
+  background-color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  position: relative;
+}
+
+/* Circular profile photo placeholder */
+.hero__avatar {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: linear-gradient(135deg, #253B63 0%, var(--navy) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hero__avatar svg {
+  width: 72px;
+  height: 72px;
+  color: #93C5FD;
+  opacity: 0.7;
+}
+
+.hero__name {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.hero__title {
+  font-size: 1.1rem;
+  color: #93C5FD;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+.hero__bio {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+  margin: 0 auto 36px;
+  line-height: 1.7;
+}
+
+/* CTA buttons */
+.hero__cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 10px 24px;
+  border-radius: 24px;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+  background-color: #5B9BFF;
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* Animated scroll chevron */
+.hero__scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.5;
+  animation: bounce 2s infinite;
+}
+
+.hero__scroll svg {
+  width: 28px;
+  height: 28px;
+  color: var(--white);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ============================================================
+   ABOUT PAGE STYLES
+   ============================================================ */
+
+/* Bio two-column layout */
+.bio-grid {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Image placeholder (left column) */
+.bio__photo-placeholder {
+  background-color: #E2E8F0;
+  border-radius: 12px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.bio__photo-placeholder svg {
+  width: 40px;
+  height: 40px;
+  color: var(--muted);
+}
+
+.bio__photo-placeholder span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Bio right column text */
+.bio__greeting {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.bio__text {
+  margin-bottom: 28px;
+  color: var(--text);
+}
+
+.bio__education-label {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.bio__education-item {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+/* Skills grid — 2 columns */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid var(--accent);
+  padding: 24px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(59, 130, 246, 0.12);
+}
+
+.skill-card__title {
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.skill-card__items {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Leadership cards */
+.leadership-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.leadership-card {
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.leadership-card__left {
+  flex: 1;
+}
+
+.leadership-card__role {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  margin-right: 8px;
+}
+
+.leadership-card__org {
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.leadership-card__desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.leadership-card__date {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   EXPERIENCE PAGE — TIMELINE STYLES
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding: 20px 0;
+}
+
+/* Vertical center line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background-color: var(--accent);
+}
+
+.timeline-entry {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: calc(50% + 36px);
+  position: relative;
+  margin-bottom: 48px;
+}
+
+/* Alternate entries to the right */
+.timeline-entry:nth-child(even) {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: calc(50% + 36px);
+}
+
+/* Circle dot on the center line */
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--accent);
+  z-index: 1;
+}
+
+/* Timeline card */
+.timeline-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  border-left: 4px solid var(--accent);
+  padding: 24px;
+  width: 100%;
+  max-width: 460px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.timeline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.15);
+}
+
+.timeline-card__role {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.timeline-card__org {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.timeline-card__date {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.timeline-card__desc {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* Optional image placeholder inside timeline card */
+.timeline-card__img-placeholder {
+  background-color: #E2E8F0;
+  border-radius: 8px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.timeline-card__img-placeholder svg {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+/* ============================================================
+   PROJECTS PAGE — GRID STYLES
+   ============================================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(59, 130, 246, 0.15);
+}
+
+/* 16:9 image placeholder */
+.project-card__img {
+  background-color: #E2E8F0;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #94A3B8;
+  flex-shrink: 0;
+}
+
+.project-card__img svg {
+  width: 32px;
+  height: 32px;
+  color: #94A3B8;
+}
+
+.project-card__img span {
+  font-size: 0.8rem;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Card body */
+.project-card__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-card__title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.project-card__desc {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+/* Tag pills */
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.tag {
+  background-color: #DBEAFE;
+  color: var(--accent-dark);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ============================================================
+   FADE-IN ANIMATION (driven by JS Intersection Observer)
+   ============================================================ */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   RESPONSIVE — MOBILE BREAKPOINT (768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* Nav */
+  .nav__links {
+    display: none; /* hidden; mobile menu shown instead */
+  }
+
+  .nav__hamburger {
+    display: flex;
+  }
+
+  .nav__mobile-menu {
+    display: block;
+  }
+
+  /* Hero */
+  .hero__name {
+    font-size: 2.2rem;
+  }
+
+  .hero__avatar {
+    width: 140px;
+    height: 140px;
+  }
+
+  /* About bio: stack columns */
+  .bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio__photo-placeholder {
+    min-height: 220px;
+  }
+
+  /* Skills: single column */
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Leadership: stack date below */
+  .leadership-card {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Timeline: shift to left edge */
+  .timeline::before {
+    left: 16px;
+    transform: none;
+  }
+
+  .timeline-entry,
+  .timeline-entry:nth-child(even) {
+    justify-content: flex-start;
+    padding-left: 48px;
+    padding-right: 0;
+  }
+
+  .timeline-entry::before,
+  .timeline-entry:nth-child(even)::before {
+    left: 16px;
+    transform: translate(-50%, -50%);
+  }
+
+  .timeline-card {
+    max-width: 100%;
+  }
+
+  /* Projects: single column */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 60px 0;
+  }
+}
+
+/* Tablet: 2-column project grid */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

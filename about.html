@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Mallory Pitts</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAV
+       ============================================================ -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">Mallory Pitts</a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="projects.html">Projects</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav__hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="nav__mobile-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main>
+
+    <!-- Page heading -->
+    <div class="page-heading">
+      <h1>About Me</h1>
+      <span class="underline-bar"></span>
+    </div>
+
+    <!-- ----------------------
+         SECTION: BIO
+         ---------------------- -->
+    <section class="section">
+      <div class="container">
+        <div class="bio-grid">
+
+          <!-- Left column: photo placeholder -->
+          <div class="bio__photo-placeholder fade-in">
+            <!-- Replace with a personal photo -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+            <span>Photo</span>
+          </div>
+
+          <!-- Right column: bio text -->
+          <div class="bio__content fade-in">
+            <h2 class="bio__greeting">Hi, I'm Mallory</h2>
+            <p class="bio__text">
+              I'm a senior Computer Science major at Wake Forest University, where I'm pursuing
+              departmental honors through research in satellite imagery and computer vision. I love
+              finding ways to apply CS to real-world problems, whether that's detecting environmental
+              changes from space or building tools that make things more fun. Outside of academics,
+              I'm involved in Women in Computer Science, I'm a huge Wake Forest sports fan, and I'm
+              always up for a good logic puzzle. I also love to travel and explore new places – some of my favorite trips have been to Iceland, Italy, and Costa Rica.
+            </p>
+
+            <h3 class="bio__education-label">Education</h3>
+            <p class="bio__education-item">Wake Forest University, B.S. Computer Science, May 2026</p>
+            <p class="bio__education-item">Egbert L. Davis Scholar &nbsp;|&nbsp; Upsilon Pi Epsilon Honor Society</p>
+            <p class="bio__education-item">Pursuing Departmental Honors in Computer Science</p>
+            <p class="bio__education-item">WiCs Treasurer</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------
+         SECTION: SKILLS
+         ---------------------- -->
+    <section class="section section--light">
+      <div class="container">
+        <h2 class="sub-heading">Skills</h2>
+        <div class="sub-heading-bar"></div>
+
+        <div class="skills-grid">
+
+          <!-- Card 1: Languages -->
+          <div class="skill-card fade-in">
+            <p class="skill-card__title">Languages</p>
+            <p class="skill-card__items">Python, Java, R, C, HTML/CSS, JavaScript</p>
+          </div>
+
+          <!-- Card 2: Tools & Platforms -->
+          <div class="skill-card fade-in">
+            <p class="skill-card__title">Tools &amp; Platforms</p>
+            <p class="skill-card__items">GitHub, VS Code, Linux/Unix, Google Earth Engine, Conda, LaTeX</p>
+          </div>
+
+          <!-- Card 3: Data & Research -->
+          <div class="skill-card fade-in">
+            <p class="skill-card__title">Data &amp; Research</p>
+            <p class="skill-card__items">Remote Sensing, Image Segmentation, Statistical Analysis, Data Visualization</p>
+          </div>
+
+          <!-- Card 4: Design & Productivity -->
+          <div class="skill-card fade-in">
+            <p class="skill-card__title">Design &amp; Productivity</p>
+            <p class="skill-card__items">Microsoft Office, Adobe Illustrator, Adobe Photoshop</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------
+         SECTION: LEADERSHIP
+         ---------------------- -->
+    <section class="section">
+      <div class="container">
+        <h2 class="sub-heading">Leadership</h2>
+        <div class="sub-heading-bar"></div>
+
+        <div class="leadership-list">
+
+          <!-- Card 1 -->
+          <div class="leadership-card fade-in">
+            <div class="leadership-card__left">
+              <span class="leadership-card__role">Treasurer</span>
+              <span class="leadership-card__org">Women in Computer Science (WiCS)</span>
+              <p class="leadership-card__desc">Managing budget and coordinating events promoting women in tech.</p>
+            </div>
+            <span class="leadership-card__date">Aug 2025 – Present</span>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="leadership-card fade-in">
+            <div class="leadership-card__left">
+              <span class="leadership-card__role">Corporate Sponsorship Director</span>
+              <span class="leadership-card__org">Hit the Bricks</span>
+              <p class="leadership-card__desc">Secured $30,000+ in sponsorships for Wake Forest's largest cancer research fundraiser.</p>
+            </div>
+            <span class="leadership-card__date">Mar 2023 – Oct 2024</span>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="leadership-card fade-in">
+            <div class="leadership-card__left">
+              <span class="leadership-card__role">Executive Board Member</span>
+              <span class="leadership-card__org">Screamin' Demons</span>
+              <p class="leadership-card__desc">Organizing student engagement at athletic events.</p>
+            </div>
+            <span class="leadership-card__date">Jan 2025 – Present</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <p class="footer__heading">Get in Touch</p>
+    <a href="mailto:pittsm22@wfu.edu" class="footer__email">pittsm22@wfu.edu</a>
+
+    <div class="footer__socials">
+      <a href="#" class="footer__social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+      </a>
+      <a href="#" class="footer__social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+        </svg>
+      </a>
+    </div>
+
+    <p class="footer__copy">&copy; 2026 Mallory Pitts</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
